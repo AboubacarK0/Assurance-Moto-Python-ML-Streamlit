@@ -1,5 +1,9 @@
 # Portefeuille d'assurance moto : nettoyage Python, Machine Learning et dashboard Streamlit
 
+[![Ouvrir le dashboard Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://aboubacark0-assurance-moto-python-ml-streamlit-dashboard-6rahzd.streamlit.app/)
+
+🚀 **Dashboard en ligne** : <https://aboubacark0-assurance-moto-python-ml-streamlit-dashboard-6rahzd.streamlit.app/>
+
 Ce projet reprend les **mêmes données** que le projet [PowerBI-data-analyse-exploratoire-commerciale](https://github.com/AboubacarK0/PowerBI-data-analyse-exploratoire-commerciale) (clients, contrats et véhicules d'un portefeuille d'assurance moto) et :
 
 1. refait le **nettoyage et les jointures en Python** (pandas et numpy) au lieu de SQL / DuckDB ;
@@ -28,7 +32,7 @@ Ce projet reprend les **mêmes données** que le projet [PowerBI-data-analyse-ex
 |---|---|---|
 | 1. Nettoyage et jointures | `notebooks/01_nettoyage_et_jointures.ipynb` | Traduction du SQL en pandas / numpy, vérification des chiffres du Power BI, export de `data/processed/base_finale.csv` |
 | 2. Machine learning | `notebooks/02_machine_learning.ipynb` | Trois pistes, avec modèle de référence, métriques et commentaires |
-| 3. Dashboard | `dashboard.py` | Application Streamlit : 4 pages descriptives, 3 pages de machine learning, 1 page de méthode |
+| 3. Dashboard | `dashboard.py` ([version en ligne](https://aboubacark0-assurance-moto-python-ml-streamlit-dashboard-6rahzd.streamlit.app/)) | Application Streamlit : 4 pages descriptives, 3 pages de machine learning, 1 page de méthode |
 | 4. Présentation | [`docs/Presentation_Assurance_Moto_Python_ML.pptx`](docs/Presentation_Assurance_Moto_Python_ML.pptx) | Diaporama de 22 diapositives : données, nettoyage, trois pistes de machine learning, dashboard, limites |
 
 ### Les trois pistes de machine learning
