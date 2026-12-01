@@ -7,7 +7,7 @@ import streamlit as st
 from src import pages_descriptives as descriptives
 from src import pages_info, pages_ml, ui
 
-st.set_page_config(page_title="Portefeuille moto · Dashboard", page_icon="🏍️", layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(page_title="Portefeuille moto · Dashboard", layout="wide", initial_sidebar_state="expanded")
 
 st.markdown("""
 <style>
@@ -25,15 +25,16 @@ section[data-testid="stSidebar"] {border-right: 1px solid #263041;}
 ui.reinitialiser_cles()
 base = ui.charger_base()
 
+# Chaque page est une fonction qui reçoit les données à afficher ; le routage se fait par ce dictionnaire.
 PAGES = {
-    " Vue d'ensemble": descriptives.vue_ensemble,
-    " Profils clients": descriptives.profils,
-    " Primes et garanties": descriptives.primes,
-    " Temps et territoire": descriptives.temps_territoire,
-    " A · Prédire la prime": None,
-    " B · Moins de 30 ans": None,
-    " D · Segments (K-means)": None,
-    " Données et méthode": None,
+    "Vue d'ensemble": descriptives.vue_ensemble,
+    "Profils clients": descriptives.profils,
+    "Primes et garanties": descriptives.primes,
+    "Temps et territoire": descriptives.temps_territoire,
+    "A · Prédire la prime": lambda _: pages_ml.prime(),
+    "B · Moins de 30 ans": lambda _: pages_ml.jeunes(),
+    "D · Segments (K-means)": lambda _: pages_ml.segments(),
+    "Données et méthode": pages_info.donnees_methode,
 }
 PAGES_AVEC_FILTRES = list(PAGES)[:4]
 
@@ -60,7 +61,7 @@ def reinitialiser_filtres():
 
 def barre_filtres():
     """Filtres façon « segments » du Power BI : une liste vide veut dire « tout »."""
-    st.sidebar.markdown("#### 🎛️ Filtres")
+    st.sidebar.markdown("#### Filtres")
     st.sidebar.slider("Période de souscription", min_value=DATE_MIN, max_value=DATE_MAX, value=(DATE_MIN, DATE_MAX), format="MM/YYYY", key="f_periode")
     st.sidebar.radio("Type de client", ["Tous", "Particuliers", "Sociétés"], horizontal=True, key="f_client")
     for cle, (colonne, titre) in FILTRES.items():
@@ -69,7 +70,7 @@ def barre_filtres():
             st.sidebar.multiselect(titre, options, key=cle, placeholder="Toutes", format_func={"M": "Moto", "C": "Cyclo"}.get)
         else:
             st.sidebar.multiselect(titre, options, key=cle, placeholder="Tous" if colonne != "dept" else "Tous (recherche possible)")
-    st.sidebar.button("↺ Réinitialiser les filtres", on_click=reinitialiser_filtres)
+    st.sidebar.button("Réinitialiser les filtres", on_click=reinitialiser_filtres)
 
 
 def appliquer_filtres(donnees):
@@ -88,7 +89,7 @@ def appliquer_filtres(donnees):
 
 
 # ───────────────────────────── Barre latérale ─────────────────────────────
-st.sidebar.markdown("##  Portefeuille moto")
+st.sidebar.markdown("## Portefeuille moto")
 st.sidebar.caption("Analyse descriptive et machine learning")
 page = st.sidebar.radio("Navigation", list(PAGES), label_visibility="collapsed", key="page")
 st.sidebar.divider()
@@ -107,11 +108,5 @@ if page in PAGES_AVEC_FILTRES:
         st.warning("Aucun contrat ne correspond aux filtres : élargissez la sélection ou cliquez sur « Réinitialiser les filtres ».")
     else:
         PAGES[page](d)
-elif page == "🤖 A · Prédire la prime":
-    pages_ml.prime()
-elif page == "🤖 B · Moins de 30 ans":
-    pages_ml.jeunes()
-elif page == "🤖 D · Segments (K-means)":
-    pages_ml.segments()
 else:
-    pages_info.donnees_methode(base)
+    PAGES[page](d)  # pages de machine learning et page de méthode : elles utilisent toute la base

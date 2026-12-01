@@ -31,9 +31,9 @@ DICTIONNAIRE = [
 
 
 def donnees_methode(base):
-    st.title("📘 Données et méthode")
+    st.title("Données et méthode")
     st.caption("D'où viennent les chiffres de ce dashboard, et ce qu'il faut savoir avant de les interpréter.")
-    t1, t2, t3, t4 = st.tabs(["🧭 Pipeline", "⚠️ Points d'attention", "📖 Dictionnaire", "🔎 Explorer les données"])
+    t1, t2, t3, t4 = st.tabs(["Pipeline", "Points d'attention", "Dictionnaire", "Explorer les données"])
 
     with t1:
         etapes = [
@@ -81,7 +81,7 @@ mêmes regroupements. Le notebook `01_nettoyage_et_jointures.ipynb` détaille ch
     with t4:
         c = st.columns([3, 1])
         colonnes = c[0].multiselect("Colonnes à afficher", list(base.columns), default=["nucon", "nusoc", "date_souscription", "formule", "prmaco", "pfco", "age", "type_client", "dept"])
-        c[1].download_button("⬇️ Télécharger la table complète (CSV)", base.drop(columns=["log_prime", "moins_30"]).to_csv(index=False).encode("utf-8"),
+        c[1].download_button("Télécharger la table complète (CSV)", base.drop(columns=["log_prime", "moins_30"]).to_csv(index=False).encode("utf-8"),
                              file_name="base_finale.csv", mime="text/csv")
         tableau(base[colonnes] if colonnes else base, hide_index=True, height=480)
         st.caption(f"{nombre(len(base))} lignes · {base.shape[1]} colonnes (dont `log_prime` et `moins_30`, ajoutées pour le machine learning).")

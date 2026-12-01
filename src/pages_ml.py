@@ -46,7 +46,7 @@ def entete_ml(titre, legende, texte_note):
     st.title(titre)
     st.caption(legende)
     note(texte_note)
-    st.caption("ℹ️ Les modèles sont entraînés sur **toute la base** : les filtres de la barre latérale ne s'appliquent pas aux pages de machine learning.")
+    st.caption("Les modèles sont entraînés sur **toute la base** : les filtres de la barre latérale ne s'appliquent pas aux pages de machine learning.")
 
 
 # ═══════════════════════════ Piste A : prédire la prime ═══════════════════════════
@@ -76,11 +76,11 @@ def entrainer_prime(num, cat, profondeur, feuille, test_size, graine, quantile):
 
 
 def prime():
-    entete_ml("🤖 Piste A · Prédire la prime", "Qu'est-ce qui fait varier le prix d'un contrat ? Régression linéaire et arbre de décision.",
+    entete_ml("Piste A · Prédire la prime", "Qu'est-ce qui fait varier le prix d'un contrat ? Régression linéaire et arbre de décision.",
               "**Comment lire cette page :** le modèle apprend sur 80 % des clients puis est noté sur les 20 % restants, qu'il n'a jamais vus. "
               "On le compare à un modèle « bête » qui prédit toujours la prime moyenne.")
     base = charger_base()
-    with st.expander("⚙️ Réglages du modèle", expanded=False):
+    with st.expander("Réglages du modèle", expanded=False):
         c = st.columns(4)
         profondeur = c[0].slider("Profondeur de l'arbre", 1, 10, 4, key="a_prof")
         feuille = c[1].slider("Contrats minimum par feuille", 5, 60, 20, key="a_feuille")
@@ -136,7 +136,7 @@ def prime():
             st.caption("Une erreur positive = prime surestimée ; négative = sous-estimée.")
 
     st.markdown("### Ce que le modèle a appris")
-    t1, t2, t3 = st.tabs(["📈 Régression linéaire : effets", "🌳 Arbre de décision", "⚠️ Profondeur et surapprentissage"])
+    t1, t2, t3 = st.tabs(["Régression linéaire : effets", "Arbre de décision", "Profondeur et surapprentissage"])
     with t1:
         n = st.slider("Nombre d'effets affichés (les plus forts)", 5, min(30, len(res["effets"])), min(15, len(res["effets"])), key="a_neffets")
         effets = res["effets"].reindex(res["effets"].abs().sort_values(ascending=False).head(n).index).sort_values()
@@ -165,7 +165,7 @@ def prime():
         afficher(style(fig, 360, titre="Score de l'arbre selon sa profondeur"))
         st.caption("Plus l'arbre est profond, plus il s'ajuste à l'entraînement (jaune) sans gagner autant sur le test (bleu) : c'est le surapprentissage.")
 
-    st.markdown("### 🧮 Simulateur : estimer la prime d'un contrat")
+    st.markdown("### Simulateur : estimer la prime d'un contrat")
     d_ref, _ = M.retirer_valeurs_extremes(base, quantile)
     c = st.columns(4)
     age = c[0].slider("Âge", 18, 90, 40, key="sa_age")
@@ -246,12 +246,12 @@ def validation_croisee(num, cat, profondeur, feuille, graine, equilibrer):
 
 
 def jeunes():
-    entete_ml("🤖 Piste B · Repérer les moins de 30 ans", "Quelles caractéristiques d'un contrat distinguent un jeune client ? Régression logistique et arbre de décision.",
+    entete_ml("Piste B · Repérer les moins de 30 ans", "Quelles caractéristiques d'un contrat distinguent un jeune client ? Régression logistique et arbre de décision.",
               "**Trois choix :** la cible est « âge < 30 ans » ; on **n'utilise pas l'âge** comme variable (sinon le modèle triche) ; on ne garde que les **particuliers** "
               "(l'âge des sociétés est fictif). Les jeunes sont **rares** : il faut regarder précision et rappel, pas seulement l'exactitude.")
     base = charger_base()
     part = base[base["type_client"] == "particulier"]
-    with st.expander("⚙️ Réglages du modèle", expanded=False):
+    with st.expander("Réglages du modèle", expanded=False):
         c = st.columns(4)
         profondeur = c[0].slider("Profondeur de l'arbre", 1, 10, 4, key="b_prof")
         feuille = c[1].slider("Contrats minimum par feuille", 5, 60, 20, key="b_feuille")
@@ -274,7 +274,7 @@ def jeunes():
     rr = M.evaluer_classification(res["y_test"], res["reference"], 0.5)
 
     if equilibrer:
-        st.caption(f"ℹ️ Comme on compense la rareté des jeunes ({pourcent(part['moins_30'].mean())} des contrats), le **score est volontairement gonflé** : "
+        st.caption(f"Comme on compense la rareté des jeunes ({pourcent(part['moins_30'].mean())} des contrats), le **score est volontairement gonflé** : "
                    "ce n'est pas une vraie probabilité. Il sert à **classer** les contrats, pas à mesurer un risque.")
     st.markdown("### Résultats sur les contrats de test")
     k = st.columns(5)
@@ -319,7 +319,7 @@ def jeunes():
         st.caption("Relever le seuil rend le modèle plus exigeant : la **précision monte**, le **rappel baisse**. Le bon seuil dépend du coût d'une fausse alerte.")
 
     st.markdown("### Ce qui compte")
-    t1, t2 = st.tabs(["📈 Régression logistique", "🌳 Arbre de décision"])
+    t1, t2 = st.tabs(["Régression logistique", "Arbre de décision"])
     with t1:
         n = st.slider("Nombre de variables affichées de chaque côté", 3, 12, 8, key="b_ncoefs")
         coefs = res["coefs"].sort_values()
@@ -338,7 +338,7 @@ def jeunes():
         st.markdown("**Validation croisée (5 découpes, toujours par client)** : plus fiable que le seul jeu de test.")
         tableau(validation_croisee(tuple(num), tuple(cat), profondeur, feuille, graine, equilibrer))
 
-    st.markdown("### 🧮 Simulateur : ce profil ressemble-t-il à un jeune ?")
+    st.markdown("### Simulateur : ce profil ressemble-t-il à un jeune ?")
     particuliers = part
     c = st.columns(4)
     formule = c[0].selectbox("Formule", ["RC", "RCvol", "DTA", "RCHC"], key="sb_formule")
@@ -371,7 +371,7 @@ def jeunes():
     with g:
         afficher(jauge)
     with h:
-        verdict = "🟣 annoncé « moins de 30 ans »" if p >= seuil else "🔵 annoncé « 30 ans et plus »"
+        verdict = "annoncé « moins de 30 ans »" if p >= seuil else "annoncé « 30 ans et plus »"
         st.metric("Décision au seuil choisi", verdict)
         st.metric("Rang de ce profil dans le portefeuille", f"plus élevé que {pourcent(rang, 0)} des contrats")
         st.caption(f"Part réelle de moins de 30 ans parmi les particuliers : {pourcent(part['moins_30'].mean())}. "
@@ -405,11 +405,11 @@ def nom_segment(ligne, prime_ref, puissance_ref):
 
 
 def segments():
-    entete_ml("🤖 Piste D · Segmenter les contrats (K-means)", "Quels groupes de contrats se ressemblent ? Le K-means n'a pas de cible : il range les contrats proches dans le même groupe.",
+    entete_ml("Piste D · Segmenter les contrats (K-means)", "Quels groupes de contrats se ressemblent ? Le K-means n'a pas de cible : il range les contrats proches dans le même groupe.",
               "**Principe :** on standardise les variables (le K-means utilise des distances), on choisit le nombre de groupes **k**, puis on **décrit** chaque groupe. "
               "Le modèle ne sait pas nommer les groupes : le nom est une **lecture** des moyennes.")
     base = charger_base()
-    with st.expander("⚙️ Réglages de la segmentation", expanded=True):
+    with st.expander("Réglages de la segmentation", expanded=True):
         c = st.columns([2, 1, 1, 1])
         variables = c[0].multiselect("Variables de la segmentation", ["age", "log_prime", "pfco", "anciennete_contrat"], default=M.KMEANS_VARIABLES,
                                      format_func=NOMS_VARIABLES.get, key="d_vars")
@@ -517,5 +517,5 @@ def segments():
                 afficher(style(fig, 380, legende="bas", titre=titre))
 
     note("**Où sont les moins de 30 ans ?** Aucun segment n'est « jeune » à lui seul : les jeunes sont dispersés parmi les actifs, ce qui rejoint le constat de la piste B (difficile de les isoler).")
-    st.download_button("⬇️ Télécharger les contrats avec leur segment (CSV)", donnees.drop(columns=["log_prime"]).to_csv(index=False).encode("utf-8"),
+    st.download_button("Télécharger les contrats avec leur segment (CSV)", donnees.drop(columns=["log_prime"]).to_csv(index=False).encode("utf-8"),
                        file_name="contrats_segments.csv", mime="text/csv")

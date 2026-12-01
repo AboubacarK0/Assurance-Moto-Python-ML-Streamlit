@@ -72,7 +72,7 @@ def carte_departements(d, metrique="Nombre de contrats", hauteur=430):
 
 # ═══════════════════════════ 1. Vue d'ensemble ═══════════════════════════
 def vue_ensemble(d):
-    st.title("🏍️ Vue d'ensemble du portefeuille")
+    st.title("Vue d'ensemble du portefeuille")
     st.caption("Reprend les indicateurs du tableau de bord Power BI, avec des filtres dans la barre latérale.")
 
     particuliers = d[d["type_client"] == "particulier"]
@@ -99,7 +99,7 @@ def vue_ensemble(d):
             afficher(style(fig, 330, titre="Contrats par tranche d'âge"))
             n_soc = int(((d["tr_age"] == "65 et +") & (d["type_client"] == "société")).sum())
             if n_soc:
-                st.caption(f"⚠️ {nombre(n_soc)} sociétés ont un âge fictif (01/01/1950 → 75 ans) : elles gonflent « 65 et + ».")
+                st.caption(f"Attention : {nombre(n_soc)} sociétés ont un âge fictif (01/01/1950 → 75 ans) : elles gonflent « 65 et + ».")
     with b:
         with cadre(470):
             formules = d["formule"].value_counts().reset_index()
@@ -138,7 +138,7 @@ def vue_ensemble(d):
 
 # ═══════════════════════════ 2. Profils clients ═══════════════════════════
 def profils(d):
-    st.title("👥 Profils des clients")
+    st.title("Profils des clients")
     st.caption("Qui sont les clients et que souscrivent-ils ? La partie « âge » ne porte que sur les particuliers.")
     particuliers = d[d["type_client"] == "particulier"]
 
@@ -200,7 +200,7 @@ def profils(d):
             fig.update_xaxes(title=None)
             afficher(style(fig, 300, legende=False, titre="Types de véhicules (top 10)"))
 
-    st.markdown("### 🎯 Focus : les moins de 30 ans")
+    st.markdown("### Focus : les moins de 30 ans")
     jeunes = particuliers[particuliers["moins_30"] == 1]
     autres = particuliers[particuliers["moins_30"] == 0]
     if len(jeunes) == 0 or len(autres) == 0:
@@ -246,7 +246,7 @@ def profils(d):
 
 # ═══════════════════════════ 3. Primes et garanties ═══════════════════════════
 def primes(d):
-    st.title("💶 Primes et garanties")
+    st.title("Primes et garanties")
     st.caption("Comment la prime varie-t-elle selon la formule, la puissance, l'âge et le véhicule ?")
     seuil = d["prmaco"].quantile(0.995)
     o1, o2, o3 = st.columns(3)
@@ -310,7 +310,7 @@ def primes(d):
 
 # ═══════════════════════════ 4. Temps et territoire ═══════════════════════════
 def temps_territoire(d):
-    st.title("🗺️ Temps et territoire")
+    st.title("Temps et territoire")
     st.caption("Quand souscrit-on, et où ?")
 
     a, b = st.columns([2, 1])

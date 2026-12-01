@@ -2,7 +2,7 @@
 
 [![Ouvrir le dashboard Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://aboubacark0-assurance-moto-python-ml-streamlit-dashboard-6rahzd.streamlit.app/)
 
-🚀 **Dashboard en ligne** : <https://aboubacark0-assurance-moto-python-ml-streamlit-dashboard-6rahzd.streamlit.app/>
+**Dashboard en ligne** : <https://aboubacark0-assurance-moto-python-ml-streamlit-dashboard-6rahzd.streamlit.app/>
 
 Ce projet reprend les **mêmes données** que le projet [PowerBI-data-analyse-exploratoire-commerciale](https://github.com/AboubacarK0/PowerBI-data-analyse-exploratoire-commerciale) (clients, contrats et véhicules d'un portefeuille d'assurance moto) et :
 
@@ -10,7 +10,7 @@ Ce projet reprend les **mêmes données** que le projet [PowerBI-data-analyse-ex
 2. ajoute une partie **machine learning** avec des modèles de base, commentés ;
 3. présente le tout dans un **dashboard Streamlit dynamique**, plus complet que la page Power BI d'origine.
 
-📑 **Présentation du projet (PowerPoint, 22 diapositives)** : [`docs/Presentation_Assurance_Moto_Python_ML.pptx`](docs/Presentation_Assurance_Moto_Python_ML.pptx)
+**Présentation du projet (PowerPoint, 22 diapositives)** : [`docs/Presentation_Assurance_Moto_Python_ML.pptx`](docs/Presentation_Assurance_Moto_Python_ML.pptx)
 
 ## Aperçu du dashboard
 
