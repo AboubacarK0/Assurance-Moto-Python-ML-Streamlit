@@ -26,13 +26,13 @@ ui.reinitialiser_cles()
 base = ui.charger_base()
 
 PAGES = {
-    "🏍️ Vue d'ensemble": descriptives.vue_ensemble,
-    "👥 Profils clients": descriptives.profils,
-    "💶 Primes et garanties": descriptives.primes,
-    "🗺️ Temps et territoire": descriptives.temps_territoire,
-    "🤖 A · Prédire la prime": None,
-    "🤖 B · Moins de 30 ans": None,
-    "🤖 D · Segments (K-means)": None,
+    " Vue d'ensemble": descriptives.vue_ensemble,
+    " Profils clients": descriptives.profils,
+    " Primes et garanties": descriptives.primes,
+    " Temps et territoire": descriptives.temps_territoire,
+    " A · Prédire la prime": None,
+    " B · Moins de 30 ans": None,
+    " D · Segments (K-means)": None,
     "📘 Données et méthode": None,
 }
 PAGES_AVEC_FILTRES = list(PAGES)[:4]
