@@ -33,7 +33,7 @@ PAGES = {
     " A · Prédire la prime": None,
     " B · Moins de 30 ans": None,
     " D · Segments (K-means)": None,
-    "📘 Données et méthode": None,
+    " Données et méthode": None,
 }
 PAGES_AVEC_FILTRES = list(PAGES)[:4]
 
@@ -88,7 +88,7 @@ def appliquer_filtres(donnees):
 
 
 # ───────────────────────────── Barre latérale ─────────────────────────────
-st.sidebar.markdown("## 🏍️ Portefeuille moto")
+st.sidebar.markdown("##  Portefeuille moto")
 st.sidebar.caption("Analyse descriptive et machine learning")
 page = st.sidebar.radio("Navigation", list(PAGES), label_visibility="collapsed", key="page")
 st.sidebar.divider()
