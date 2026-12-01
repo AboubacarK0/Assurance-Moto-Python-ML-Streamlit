@@ -10,7 +10,8 @@ Ce projet reprend les **mêmes données** que le projet [PowerBI-data-analyse-ex
 2. ajoute une partie **machine learning** avec des modèles de base, commentés ;
 3. présente le tout dans un **dashboard Streamlit dynamique**, plus complet que la page Power BI d'origine.
 
-**Présentation du projet (PowerPoint, 22 diapositives)** : [`docs/Presentation_Assurance_Moto_Python_ML.pptx`](docs/Presentation_Assurance_Moto_Python_ML.pptx)
+**Présentation du projet (PowerPoint, 20 diapositives)** : [`docs/Presentation_Assurance_Moto_Python_ML.pptx`](docs/Presentation_Assurance_Moto_Python_ML.pptx)  
+**Pitch à dire à l'oral (Word, en français et en anglais)** : [`docs/Pitch_Presentation_Assurance_Moto_FR_EN.docx`](docs/Pitch_Presentation_Assurance_Moto_FR_EN.docx)
 
 ## Aperçu du dashboard
 
@@ -33,7 +34,8 @@ Ce projet reprend les **mêmes données** que le projet [PowerBI-data-analyse-ex
 | 1. Nettoyage et jointures | `notebooks/01_nettoyage_et_jointures.ipynb` | Traduction du SQL en pandas / numpy, vérification des chiffres du Power BI, export de `data/processed/base_finale.csv` |
 | 2. Machine learning | `notebooks/02_machine_learning.ipynb` | Trois pistes, avec modèle de référence, métriques et commentaires |
 | 3. Dashboard | `dashboard.py` ([version en ligne](https://aboubacark0-assurance-moto-python-ml-streamlit-dashboard-6rahzd.streamlit.app/)) | Application Streamlit : 4 pages descriptives, 3 pages de machine learning, 1 page de méthode |
-| 4. Présentation | [`docs/Presentation_Assurance_Moto_Python_ML.pptx`](docs/Presentation_Assurance_Moto_Python_ML.pptx) | Diaporama de 22 diapositives : données, nettoyage, trois pistes de machine learning, dashboard, limites |
+| 4. Présentation | [`docs/Presentation_Assurance_Moto_Python_ML.pptx`](docs/Presentation_Assurance_Moto_Python_ML.pptx) | Diaporama de 20 diapositives : données et choix de préparation, portefeuille, trois pistes de machine learning, dashboard, limites |
+| 5. Pitch | [`docs/Pitch_Presentation_Assurance_Moto_FR_EN.docx`](docs/Pitch_Presentation_Assurance_Moto_FR_EN.docx) | Texte à dire diapo par diapo, version express d'une minute et questions probables, en français et en anglais |
 
 ### Les trois pistes de machine learning
 
@@ -99,7 +101,8 @@ Tout le reste est identique : on a vérifié, ligne à ligne, que la table obten
 │   ├── processed/             # base_finale.csv (produit par le notebook 01)
 │   └── geo/                   # Fond de carte des départements
 ├── docs/
-│   └── Presentation_Assurance_Moto_Python_ML.pptx   # Présentation PowerPoint
+│   ├── Presentation_Assurance_Moto_Python_ML.pptx   # Présentation PowerPoint
+│   └── Pitch_Presentation_Assurance_Moto_FR_EN.docx # Pitch en français et en anglais
 ├── notebooks/
 │   ├── 01_nettoyage_et_jointures.ipynb
 │   └── 02_machine_learning.ipynb
